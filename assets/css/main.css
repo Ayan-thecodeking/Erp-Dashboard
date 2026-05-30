@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body { @apply bg-surface-50 text-surface-800 min-h-screen; }
+  h1,h2,h3,h4,h5,h6 { @apply font-semibold tracking-tight; }
+}
+
+@layer components {
+  /* ── Buttons ─────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-xl px-4 py-2 text-sm
+           transition-all duration-150 cursor-pointer
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800
+           focus-visible:ring-brand-500 shadow-brand hover:shadow-brand-lg;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-surface-700 border border-surface-200
+           hover:bg-surface-50 hover:border-surface-300 focus-visible:ring-surface-400 shadow-card;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500;
+  }
+  .btn-ghost {
+    @apply btn text-surface-600 hover:bg-surface-100 focus-visible:ring-surface-400;
+  }
+
+  /* ── Cards ───────────────── */
+  .card       { @apply bg-white rounded-2xl border border-surface-200 shadow-card; }
+  .card-hover { @apply card transition-all duration-200 hover:shadow-card-lg hover:-translate-y-0.5; }
+
+  /* ── Forms ───────────────── */
+  .form-input {
+    @apply block w-full rounded-xl border border-surface-200 bg-white text-surface-800
+           placeholder-surface-400 text-sm px-3 py-2
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition duration-150 shadow-card;
+  }
+  .form-label { @apply block text-xs font-semibold text-surface-500 uppercase tracking-widest mb-1.5; }
+  .form-error { @apply text-xs text-red-500 mt-1 flex items-center gap-1; }
+
+  /* ── Badges ──────────────── */
+  .badge        { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium; }
+  .badge-green  { @apply badge bg-emerald-50  text-emerald-700 ring-1 ring-emerald-200; }
+  .badge-yellow { @apply badge bg-amber-50    text-amber-700   ring-1 ring-amber-200;  }
+  .badge-red    { @apply badge bg-red-50      text-red-700     ring-1 ring-red-200;    }
+  .badge-blue   { @apply badge bg-blue-50     text-blue-700    ring-1 ring-blue-200;   }
+  .badge-purple { @apply badge bg-brand-50    text-brand-700   ring-1 ring-brand-200;  }
+  .badge-gray   { @apply badge bg-surface-100 text-surface-600 ring-1 ring-surface-200; }
+
+  /* ── Table ───────────────── */
+  .data-table          { @apply w-full text-sm; }
+  .data-table thead tr { @apply border-b border-surface-200 bg-surface-50; }
+  .data-table thead th { @apply px-4 py-3 text-left text-xs font-semibold text-surface-500 uppercase tracking-wider whitespace-nowrap align-top; }
+  .data-table tbody tr { @apply border-b border-surface-100 transition-colors hover:bg-surface-50; }
+  .data-table tbody td { @apply px-4 py-3 text-surface-700 whitespace-nowrap; }
+
+  /* ── Skeleton ────────────── */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* ── Page transitions ─────── */
+  .page-enter-active, .page-leave-active { transition: all .2s ease; }
+  .page-enter-from,   .page-leave-to     { opacity: 0; transform: translateY(6px); }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-thin::-webkit-scrollbar { height: 4px; width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { @apply bg-surface-100; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
