@@ -22,8 +22,7 @@
                 </div>
                 <div>
                   <h2 class="text-base font-bold text-surface-900">{{ isEdit ? 'Edit Invoice' : 'New Invoice' }}</h2>
-                  <p class="text-xs text-surface-400">{{ isEdit ? `Editing ${form.invoiceNo}` : 'Fill in the details
-                    below' }}</p>
+                  <p class="text-xs text-surface-400">{{ isEdit ? `Editing ${form.invoiceNo}` : 'Fill in the details below' }}</p>
                 </div>
               </div>
               <button
